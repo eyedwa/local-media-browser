@@ -500,21 +500,39 @@
     function wire(frame) {
         if (frame._lmWired) return;
         frame._lmWired = true;
+
+        function syncRouter() {
+            var router = frame.router && frame.router.get();
+            if (router && typeof router.select === 'function' && frame.content) {
+                router.select(frame.content.mode());
+            }
+        }
+
         frame.on('router:render:browse', function (router) {
             router.set({ 'lm-files': { text: t('tab_title'), priority: 10 } });
         });
+
+        frame.on('open', function () {
+            syncRouter();
+        });
+
         frame.on('content:create:' + mode, function (region) {
             frame.$el.removeClass('hide-toolbar');
             region.view = new LocalView({ controller: frame });
         });
+
         frame.on('content:activate:' + mode, function () {
+            syncRouter();
             frame.toolbar.render();
         });
+
         frame.on('toolbar:render', function (toolbar) {
             var view = frame.content.get();
             if (frame.content.mode() === mode && view instanceof LocalView) view.adaptToolbar(toolbar);
         });
+
         frame.on('content:activate', function () {
+            syncRouter();
             var toolbar = frame.toolbar.get();
             if (frame.content.mode() !== mode && toolbar && toolbar.get('lm-select')) frame.toolbar.render();
         });

@@ -20,17 +20,15 @@
 ## <img src="https://api.iconify.design/lucide/image.svg?color=%232271b1" width="20" height="20" align="absmiddle" alt="" /> Screenshots
 
 
-### 2. Settings Panel & Built-in File Explorer
+### 1. Settings Panel & Built-in File Explorer
 ![Plugin Settings and File Explorer](docs/screenshots/settings-panel.png)
 
-### 1. WordPress Media Modal & ACF Integration
-
+### 2. WordPress Media Modal & ACF Integration
 
 <img src="docs/screenshots/media-library.png" alt="Image block media library" width="500">
 <img src="docs/screenshots/acf-file-selector.png" alt="ACF File/Image Selector" width="500">
 
 ![WordPress Media Modal Integration](docs/screenshots/media-modal.png)
-
 
 ### 3. File Details & Multi-Selection
 ![File Details Sidebar](docs/screenshots/file-details.png)

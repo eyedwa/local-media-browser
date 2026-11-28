@@ -1,9 +1,11 @@
 <?php
 /**
  * Plugin Name: Local Media Browser
+ * Plugin URI: https://github.com/eyedwa/local-media-browser
  * Description: Browse and select files directly from local server folders in the WordPress Media Library and ACF, without copying or duplicating them into wp-content/uploads.
  * Version: 1.0.0
  * Author: ivanvsanz
+ * Author URI: https://ivanvsanz.dev
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
@@ -627,22 +629,24 @@ class LocalMedia
         $response['url'] = wp_get_attachment_url($attachment->ID);
         $response['filename'] = wp_basename($file);
         $response['lmbLocal'] = true;
-        $response['editLink'] = false;
-        $response['nonces']['edit'] = false; // Evita recortar o modificar el archivo original.
+        $response['editLink'] = '';
+        if (isset($response['nonces']) && is_array($response['nonces'])) {
+            $response['nonces']['edit'] = false;
+        }
         $bytes = is_file($file) ? filesize($file) : false;
         if (false !== $bytes) {
             $response['filesizeInBytes'] = $bytes;
             $response['filesizeHumanReadable'] = size_format($bytes, 1);
         }
         if (!empty($meta['width']) && !empty($meta['height'])) {
-            $response['width'] = $meta['width'];
-            $response['height'] = $meta['height'];
+            $response['width'] = (int) $meta['width'];
+            $response['height'] = (int) $meta['height'];
             $response['orientation'] = $meta['width'] >= $meta['height'] ? 'landscape' : 'portrait';
             $response['sizes'] = [
                 'full' => [
                     'url' => $response['url'],
-                    'width' => $meta['width'],
-                    'height' => $meta['height'],
+                    'width' => (int) $meta['width'],
+                    'height' => (int) $meta['height'],
                     'orientation' => $response['orientation'],
                 ],
             ];
